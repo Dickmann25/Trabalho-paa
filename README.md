@@ -146,36 +146,7 @@ exata); acima disso o HNSW domina.
 > tipicamente acima de 0,95. O parâmetro `ef` é o botão que troca recall por
 > latência.
 
-## 7. Como isto responde à apresentação (itens 1–13)
-
-1. **Integrantes** → topo deste README.
-2. **Linguagens/bibliotecas e licenças** → `requirements.txt` (numpy BSD, gensim
-   LGPL-2.1, hnswlib Apache-2.0, sentence-transformers Apache-2.0, requests
-   Apache-2.0, pytest MIT). Phi-3 Mini: licença MIT (Microsoft).
-3. **Programas** → Python; Ollama como "servidor" local da LLM; os dados/índices
-   ficam em arquivos (`data/`), sem SGBD externo.
-4. **Como funciona** → seção 1.
-5. **Dados de treinamento** → CMU Movie Summary Corpus (`scripts/download_data.py`),
-   ~46 MB compactado, ~42 mil sinopses + metadados.
-6. **Pré-processamento e complexidade** → `src/preprocessing.py`, O(C) no total de
-   caracteres.
-7. **Treinamento e complexidade** → Word2Vec O(E·T·w·d); Sentence Embeddings é
-   pré-treinado (sem treino nosso). Ver `src/embeddings/`.
-8. **Como o servidor forma a resposta e complexidade** → `src/llm/phi3_formatter.py`;
-   inferência do Transformer ~O((P+T)·T·h) no tamanho do contexto.
-9. **O que é possível com os recursos disponíveis** → em CPU comum, Word2Vec+HNSW
-   roda o corpus inteiro; Sentence Embeddings é viável com batching; Phi-3 Mini
-   roda em CPU via Ollama (quantizado).
-10. **Tempo por fase** → tabelas da seção 6 + os prints de tempo do próprio
-    pipeline (`[dados]`, `[embedder]`, `[índice]`).
-11. **Tempo de treino × qualidade** → mais épocas/dimensão no Word2Vec melhoram a
-    qualidade do embedding até saturar; `ef_construction`/`M` melhoram o grafo HNSW.
-12. **Tempo de inferência × qualidade** → `ef` (seção 6) e o tamanho do prompt da
-    LLM controlam qualidade vs. latência.
-13. **Demais aspectos** → arquitetura desacoplada (embedding/índice/LLM plugáveis),
-    cache de embeddings, fallback sem LLM, suíte de testes.
-
-## 8. Estrutura do projeto
+## 7. Estrutura do projeto
 
 ```
 movie_semantic_search/
@@ -198,13 +169,13 @@ movie_semantic_search/
 └── tests/test_pipeline.py     # pytest
 ```
 
-## 9. Testes
+## 8. Testes
 
 ```bash
 python scripts/make_sample_data.py && pytest -q      # make sample && make test
 ```
 
-## 10. Licença dos dados
+## 9. Licença dos dados
 
 CMU Movie Summary Corpus (Bamman, O'Connor & Smith, 2013), disponibilizado para
 pesquisa. Cite o artigo original ao utilizar os dados.
