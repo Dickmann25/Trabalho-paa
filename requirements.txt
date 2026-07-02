@@ -1,0 +1,21 @@
+# Dependências do projeto (com licenças — item 2 da apresentação).
+#
+# Núcleo (sempre necessário):
+numpy>=1.24            # BSD-3-Clause
+gensim>=4.3            # LGPL-2.1  (Word2Vec)
+hnswlib>=0.7           # Apache-2.0 (índice HNSW)
+
+# Sentence Embeddings (opcional; puxa PyTorch — pesado):
+sentence-transformers>=2.2   # Apache-2.0
+# torch                       # BSD-3-Clause  (instalado junto do acima)
+
+# LLM local via Ollama (backend recomendado):
+requests>=2.28         # Apache-2.0
+# + instale o Ollama à parte:  https://ollama.com  e rode `ollama pull phi3`
+
+# LLM local via Hugging Face (backend alternativo ao Ollama):
+# transformers>=4.41   # Apache-2.0
+# accelerate>=0.30     # Apache-2.0
+
+# Testes:
+pytest>=7.0            # MIT
